@@ -373,18 +373,57 @@ function fitMap(){
   map.fitBounds(L.latLng(here.lat,here.lon).toBounds(r*2),{padding:[10,10]});
 }
 
-var ENDPOINTS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+var ENDPOINTS=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
 function timed(url,opt,ms){
   var c=new AbortController(), t=setTimeout(function(){c.abort();},ms);
   opt=opt||{}; opt.signal=c.signal;
   return fetch(url,opt).finally(function(){clearTimeout(t);});
 }
-function getOSM(lat,lon,meters,i){
-  i=i||0;
-  return timed(ENDPOINTS[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(buildQuery(lat,lon,meters))},30000)
+// The free OpenStreetMap query servers are often busy, so ask all of them at once
+// and take the first good answer. One automatic retry if every server fails.
+function askOne(url,body){
+  return timed(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body},25000)
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(function(j){ return j.elements||[]; })
-    .catch(function(err){ if(i+1<ENDPOINTS.length) return getOSM(lat,lon,meters,i+1); throw err; });
+    .then(function(j){ if(!j||!Array.isArray(j.elements)) throw new Error('bad answer'); return j.elements; });
+}
+// Preferred source: a data file for Southern California that this app's own
+// repository rebuilds every week. It is fast and does not depend on a busy public server.
+var DATA=null, DATA_URLS=['https://raw.githubusercontent.com/ryanhigman/bathroom-break/main/data.json','data.json'];
+function fetchData(i){
+  i=i||0;
+  return timed(DATA_URLS[i],{cache:'no-cache'},30000).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.clone().json().then(function(j){
+    if(!j||!Array.isArray(j.places)||!j.bbox) throw new Error('bad data'); return {json:j,res:r}; }); })
+    .catch(function(err){ if(i+1<DATA_URLS.length) return fetchData(i+1); throw err; });
+}
+async function loadData(){
+  var cache=null, at=0;
+  try{ at=+localStorage.getItem(KEY+'.dataAt')||0; }catch(e){}
+  try{ cache=await caches.open('bathroom-break-data'); var hit=await cache.match('data.json'); if(hit) DATA=await hit.json(); }catch(e){}
+  if(DATA&&Date.now()-at<24*3600*1000) return;
+  var fresh=fetchData().then(function(d){
+    DATA=d.json;
+    try{ if(cache) cache.put('data.json',d.res); localStorage.setItem(KEY+'.dataAt',String(Date.now())); }catch(e){}
+  }).catch(function(){});
+  if(!DATA) await fresh; // first launch: wait for the download. Later launches refresh in the background.
+}
+function fromData(lat,lon,meters){
+  var b=DATA&&DATA.bbox; if(!b||lat<b.s||lat>b.n||lon<b.w||lon>b.e) return null;
+  var r=meters/1609.34, dLat=r/69, dLon=r/(69*Math.cos(lat*Math.PI/180)), T={n:'node',w:'way',r:'relation'}, out=[];
+  DATA.places.forEach(function(p){
+    if(Math.abs(p[2]-lat)>dLat||Math.abs(p[3]-lon)>dLon) return;
+    if(miles(lat,lon,p[2],p[3])<=r) out.push({type:T[p[0]],id:p[1],lat:p[2],lon:p[3],tags:p[4]});
+  });
+  return out;
+}
+var osmMode='';
+function getOSM(lat,lon,meters,again){
+  if(!again){ var local=fromData(lat,lon,meters); if(local){ osmMode='saved data from '+String(DATA.generated||'').slice(0,10); return Promise.resolve(local); } }
+  osmMode='live';
+  var body='data='+encodeURIComponent(buildQuery(lat,lon,meters));
+  return Promise.any(ENDPOINTS.map(function(u){ return askOne(u,body); })).catch(function(err){
+    if(again) throw err;
+    return new Promise(function(ok){ setTimeout(ok,2500); }).then(function(){ return getOSM(lat,lon,meters,true); });
+  });
 }
 function getRefuge(lat,lon){
   return timed('https://www.refugerestrooms.org/api/v1/restrooms/by_location?per_page=60&lat='+lat.toFixed(4)+'&lng='+lon.toFixed(4),{},12000)
@@ -397,11 +436,11 @@ function search(){
   var my=++runId, r=parseFloat(S.radius), meters=r*1609.34;
   status('Looking within '+$('radius').selectedOptions[0].textContent+'...');
   fitMap();
-  Promise.allSettled([getOSM(here.lat,here.lon,meters),getRefuge(here.lat,here.lon)]).then(function(res){
+  dataReady.then(function(){ return Promise.allSettled([getOSM(here.lat,here.lon,meters),getRefuge(here.lat,here.lon)]); }).then(function(res){
     if(my!==runId) return;
     var list=[];
-    if(res[0].status==='fulfilled'){ list=dedupe(res[0].value.map(classify).filter(Boolean)); srcState.osm='OpenStreetMap: '+list.length+' places'; }
-    else srcState.osm='OpenStreetMap did not answer. Tap "Near me" to try again.';
+    if(res[0].status==='fulfilled'){ list=dedupe(res[0].value.map(classify).filter(Boolean)); srcState.osm='OpenStreetMap: '+list.length+' places ('+osmMode+')'; }
+    else srcState.osm='The OpenStreetMap servers are busy. Tap "Near me" to try again.';
     if(res[1].status==='fulfilled'){
       var extra=(res[1].value||[]).map(classifyRefuge).filter(function(p){ return p&&miles(here.lat,here.lon,p.lat,p.lon)<=r; });
       srcState.rf='REFUGE Restrooms: '+extra.length+' reports'; list=mergeRefuge(list,extra);
@@ -475,6 +514,7 @@ $('myData').addEventListener('click',function(){
   });
 });
 
+var dataReady=loadData().catch(function(){});
 renderChips(); initMap();
 if(navigator.permissions&&navigator.permissions.query){
   navigator.permissions.query({name:'geolocation'}).then(function(p){ if(p.state==='granted') locate(); }).catch(function(){});
