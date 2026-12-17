@@ -32,9 +32,8 @@ h1{font-size:20px;margin:0;flex:1;letter-spacing:-.01em}
 .controls{display:flex;gap:8px;padding:6px 14px}
 .controls input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px}
 .controls select,.ghost{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 10px}
-.chips{display:flex;gap:6px;padding:6px 14px;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px}
+.chip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 11px;font-size:14px;white-space:nowrap}
 .chip[aria-pressed=false]{opacity:.45}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--mute)}
 .c-public{background:var(--public)}.c-store{background:var(--store)}.c-customers{background:var(--customers)}.c-code{background:var(--code)}
