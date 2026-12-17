@@ -1,5 +1,5 @@
 // Builds data.json: every likely restroom stop in Ryan's Southern California territory
-// (Santa Barbara, Ventura, Los Angeles and Orange counties), pulled from OpenStreetMap.
+// (Santa Barbara, Ventura and Los Angeles counties), pulled from OpenStreetMap.
 // Run by .github/workflows/data.yml once a week. No dependencies, Node 20+.
 const fs = require('fs');
 
@@ -8,7 +8,8 @@ const html = fs.readFileSync('index.html', 'utf8');
 const core = html.match(/\/\/<core>([\s\S]*?)\/\/<\/core>/)[1];
 const { BRANDS, classify } = new Function(core + ';return {BRANDS,classify};')();
 
-const BBOX = { s: 33.38, w: -120.65, n: 35.12, e: -117.40 };
+// South edge sits at the bottom of LA County (Long Beach, San Pedro). Most of Orange County is left out on purpose.
+const BBOX = { s: 33.70, w: -120.65, n: 35.12, e: -117.40 };
 const ROWS = 2, COLS = 4;
 const ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
@@ -35,7 +36,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function fetchTile(b, label) {
   const body = 'data=' + encodeURIComponent(query(b));
-  for (let attempt = 0; attempt < 9; attempt++) {
+  for (let attempt = 0; attempt < 45; attempt++) {
     const url = ENDPOINTS[attempt % ENDPOINTS.length];
     try {
       const r = await fetch(url, {
@@ -50,7 +51,7 @@ async function fetchTile(b, label) {
       return j.elements;
     } catch (e) {
       console.log(`${label}: attempt ${attempt + 1} at ${new URL(url).host} failed (${String(e.message).slice(0, 80)})`);
-      await sleep(10000 * (attempt + 1));
+      await sleep(Math.min(60000, 10000 * (attempt + 1))); // the public servers are often full, so be patient
     }
   }
   throw new Error(label + ': every attempt failed');
