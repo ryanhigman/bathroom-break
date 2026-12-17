@@ -432,26 +432,35 @@ function getRefuge(lat,lon){
 var runId=0;
 function search(){
   if(!here) return;
-  var my=++runId, r=parseFloat(S.radius), meters=r*1609.34;
+  var my=++runId, r=parseFloat(S.radius), meters=r*1609.34, osm=null, rf=null, c=here;
   status('Looking within '+$('radius').selectedOptions[0].textContent+'...');
+  srcState.osm=''; srcState.rf='';
   fitMap();
-  dataReady.then(function(){ return Promise.allSettled([getOSM(here.lat,here.lon,meters),getRefuge(here.lat,here.lon)]); }).then(function(res){
+  // Show each source as soon as it answers instead of waiting for the slowest one.
+  function compose(){
     if(my!==runId) return;
-    var list=[];
-    if(res[0].status==='fulfilled'){ list=dedupe(res[0].value.map(classify).filter(Boolean)); srcState.osm='OpenStreetMap: '+list.length+' places ('+osmMode+')'; }
-    else srcState.osm='The OpenStreetMap servers are busy. Tap "Near me" to try again.';
-    if(res[1].status==='fulfilled'){
-      var extra=(res[1].value||[]).map(classifyRefuge).filter(function(p){ return p&&miles(here.lat,here.lon,p.lat,p.lon)<=r; });
+    var list=osm?dedupe(osm.map(classify).filter(Boolean)):[];
+    if(osm) srcState.osm='OpenStreetMap: '+list.length+' places ('+osmMode+')';
+    if(rf){
+      var extra=rf.map(classifyRefuge).filter(function(p){ return p&&miles(c.lat,c.lon,p.lat,p.lon)<=r; });
       srcState.rf='REFUGE Restrooms: '+extra.length+' reports'; list=mergeRefuge(list,extra);
-    } else srcState.rf='REFUGE Restrooms did not answer this time.';
-    S.custom.forEach(function(c){ if(miles(here.lat,here.lon,c.lat,c.lon)<=r) list.push({id:c.id,lat:c.lat,lon:c.lon,name:c.name,cat:c.cat,conf:'Confirmed',notes:[],src:'You',food:!!c.food,custom:true}); });
-    list.forEach(function(p){ p.baseCat=p.cat; p.baseConf=p.conf; p.dist=miles(here.lat,here.lon,p.lat,p.lon); applyMine(p,S.mine); });
+    }
+    S.custom.forEach(function(x){ if(miles(c.lat,c.lon,x.lat,x.lon)<=r) list.push({id:x.id,lat:x.lat,lon:x.lon,name:x.name,cat:x.cat,conf:'Confirmed',notes:[],src:'You',food:!!x.food,custom:true}); });
+    list.forEach(function(p){ p.baseCat=p.cat; p.baseConf=p.conf; p.dist=miles(c.lat,c.lon,p.lat,p.lon); applyMine(p,S.mine); });
     list.sort(function(a,b){return a.dist-b.dist;});
-    places=list; openId=null;
+    places=list;
     var n=visible().length;
-    status(n?n+' spot'+(n===1?'':'s')+' nearby, closest first.':'No spots found here.');
+    status(n?n+' spot'+(n===1?'':'s')+' nearby, closest first.':(pending?'Still looking...':'No spots found here.'));
     render();
-  });
+  }
+  var pending=2;
+  dataReady.then(function(){ return getOSM(c.lat,c.lon,meters); })
+    .then(function(els){ osm=els; },function(){ if(my===runId) srcState.osm='The OpenStreetMap servers are busy. Tap "Near me" to try again.'; })
+    .then(function(){ pending--; compose(); });
+  getRefuge(c.lat,c.lon)
+    .then(function(j){ rf=j||[]; },function(){ if(my===runId) srcState.rf='REFUGE Restrooms did not answer this time.'; })
+    .then(function(){ pending--; compose(); });
+  openId=null;
 }
 
 function locate(){
