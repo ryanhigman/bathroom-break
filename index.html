@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bathroom Break</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bathroom Break">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fff; --ink:#1c1b19; --mute:#6b6a65; --line:#e4e2db; --brand:#0f766e;
+  --public:#15803d; --store:#1d4ed8; --customers:#b45309; --code:#7e22ce;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141413; --card:#1f1f1d; --ink:#f1efe9; --mute:#a3a199; --line:#33322f; --brand:#2dd4bf;
+  --public:#4ade80; --store:#60a5fa; --customers:#fbbf24; --code:#c084fc;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+h1{font-size:20px;margin:0;flex:1;letter-spacing:-.01em}
+.primary{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:600}
+@media (prefers-color-scheme:dark){.primary{color:#04201d}}
+.controls{display:flex;gap:8px;padding:6px 14px}
+.controls input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px}
+.controls select,.ghost{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 10px}
+.chips{display:flex;gap:6px;padding:6px 14px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=false]{opacity:.45}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--mute)}
+.c-public{background:var(--public)}.c-store{background:var(--store)}.c-customers{background:var(--customers)}.c-code{background:var(--code)}
+#status{padding:4px 14px 8px;color:var(--mute);font-size:14px;min-height:28px}
+#map{height:34vh;min-height:200px;margin:0 14px;border-radius:14px;border:1px solid var(--line);z-index:0}
+#list{list-style:none;margin:10px 14px 0;padding:0;display:grid;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:12px 14px}
+.row .dot{width:14px;height:14px}
+.nm{font-weight:600}
+.sub{color:var(--mute);font-size:14px}
+.grow{flex:1;min-width:0}
+.badge{flex:none;font-size:13px;font-weight:700;border-radius:8px;padding:4px 8px;border:1px solid var(--line)}
+.det{padding:0 14px 14px;border-top:1px solid var(--line)}
+.det ul{margin:10px 0;padding-left:18px;color:var(--mute);font-size:14px}
+.det .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.det a.primary{text-decoration:none;display:inline-block}
+.det .ghost{font-size:14px}
+.field{display:flex;gap:8px;margin-top:8px}
+.field input,.field select{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px}
+.field label{flex:none;width:56px;align-self:center;font-size:14px;color:var(--mute)}
+.empty{padding:22px 14px;color:var(--mute);text-align:center}
+footer{padding:18px 14px 30px;color:var(--mute);font-size:13px}
+footer .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:1000}
+#sheet[hidden]{display:none}
+#sheet .panel{background:var(--card);width:100%;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#sheet h2{margin:0 0 6px;font-size:18px}
+#sheet textarea{width:100%;height:120px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:13px}
+.leaflet-container{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bathroom Break</h1>
+  <button class="primary" id="locate">Near me</button>
+</header>
+<div class="controls">
+  <input id="addr" type="search" placeholder="Or type an address, city or zip" enterkeyhint="search" autocomplete="off">
+  <select id="radius" aria-label="Search distance">
+    <option value="0.25">1/4 mi</option><option value="0.5">1/2 mi</option><option value="1" selected>1 mi</option><option value="2">2 mi</option><option value="5">5 mi</option>
+  </select>
+</div>
+<div class="chips" id="chips"></div>
+<div id="status">Tap "Near me" to find restrooms around you.</div>
+<div id="map"></div>
+<ul id="list"></ul>
+<footer>
+  <div class="btns">
+    <button class="ghost" id="addSpot">+ Add a spot here</button>
+    <button class="ghost" id="myData">My saved spots and backup</button>
+    <button class="ghost" id="toggleHidden" hidden></button>
+  </div>
+  <div id="sources"></div>
+  <p>"Tagged" means someone recorded the access rule in the data. "Likely" is a good bet based on the kind of place. "Reported" comes from a crowdsourced note. "Confirmed" is you.</p>
+  <p>Data: &copy; OpenStreetMap contributors (ODbL) and REFUGE Restrooms. Your notes and codes stay on this phone.</p>
+</footer>
+<div id="sheet" hidden><div class="panel" id="panel"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+//<core>
+var CATS = {
+  public:    {label:'Public',         blurb:'Open to anyone'},
+  store:     {label:'Big store',      blurb:'Walk in, no purchase needed'},
+  customers: {label:'Customers only', blurb:'Buy something small'},
+  code:      {label:'Code or key',    blurb:'Locked, ask or use the code'}
+};
+// [name pattern, category, sells food you would sit and eat, note]
+var BRANDS = [
+  ['Target','store',0,''],['Walmart( Supercenter| Neighborhood Market)?','store',0,''],['Ralphs','store',0,''],
+  ['Trader Joe.s','store',0,'Usually at the back of the store'],['Vons','store',0,''],['Pavilions','store',0,''],['Albertsons','store',0,''],
+  ['Whole Foods( Market)?','store',1,''],['Sprouts( Farmers Market)?','store',0,''],['Gelson.s','store',0,''],
+  ['Smart & Final( Extra!?)?','store',0,''],['Food 4 Less','store',0,''],['Stater Bros.?( Markets)?','store',0,''],['WinCo Foods','store',0,''],
+  ['Costco( Wholesale)?','store',1,'Membership card needed at the door'],
+  ['(The )?Home Depot','store',0,''],['Lowe.s','store',0,''],['IKEA','store',1,''],['Kohl.s','store',0,''],['Macy.s','store',0,''],
+  ['Nordstrom( Rack)?','store',0,''],['Barnes & Noble','store',0,''],['REI','store',0,''],['Best Buy','store',0,''],['Dick.s Sporting Goods','store',0,''],
+  ['Vallarta( Supermarkets)?','store',1,''],['Northgate( Gonzalez)?( Market)?','store',1,''],['99 Ranch Market','store',0,''],['H Mart','store',0,''],['Bristol Farms','store',1,''],
+  ['Starbucks','customers',1,'Customers only since 2025. Many locations print the door code on the receipt'],
+  ['McDonald.s','customers',1,''],['Chick-fil-A','customers',1,''],['In-N-Out( Burger)?','customers',1,''],['Panera( Bread)?','customers',1,''],
+  ['Chipotle( Mexican Grill)?','customers',1,''],['Wendy.s','customers',1,''],['Burger King','customers',1,''],['Taco Bell','customers',1,''],
+  ['Carl.s Jr.?','customers',1,''],['Jack in the Box','customers',1,''],['Panda Express','customers',1,''],['El Pollo Loco','customers',1,''],
+  ['Del Taco','customers',1,''],['(The )?Habit( Burger)?( Grill)?','customers',1,''],['Five Guys','customers',1,''],['Shake Shack','customers',1,''],
+  ['Raising Cane.s','customers',1,''],['Popeyes','customers',1,''],['KFC','customers',1,''],['Denny.s','customers',1,''],['IHOP','customers',1,''],
+  ['(The )?Coffee Bean( & Tea Leaf)?','customers',1,''],['Peet.s( Coffee)?','customers',1,''],['Dunkin.?( Donuts)?','customers',1,''],
+  ['Chili.s','customers',1,''],['Olive Garden','customers',1,''],['(The )?Cheesecake Factory','customers',1,''],['BJ.s Restaurant.*','customers',1,''],
+  ['Islands','customers',1,''],['Norms','customers',1,''],['Corner Bakery( Cafe)?','customers',1,''],['Sweetgreen','customers',1,''],['CAVA','customers',1,''],
+  ['Mendocino Farms','customers',1,''],['Lazy Dog.*','customers',1,''],['California Pizza Kitchen','customers',1,''],['Rubio.s.*','customers',1,''],
+  ['Zankou Chicken','customers',1,''],['Tender Greens','customers',1,'']
+];
+var BRAND_RX = BRANDS.map(function(b){ return new RegExp('^(?:'+b[0]+')$','i'); });
+function brandFor(name){
+  if(!name) return null;
+  name = String(name).trim();
+  for(var i=0;i<BRANDS.length;i++) if(BRAND_RX[i].test(name)) return {cat:BRANDS[i][1], food:!!BRANDS[i][2], note:BRANDS[i][3]};
+  return null;
+}
+function miles(aLat,aLon,bLat,bLon){
+  var R=3958.8, r=Math.PI/180, dLat=(bLat-aLat)*r, dLon=(bLon-aLon)*r;
+  var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(aLat*r)*Math.cos(bLat*r)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+function fmtDist(mi){
+  var d = mi<0.1 ? Math.max(10,Math.round(mi*5280/10)*10)+' ft' : (mi<10?mi.toFixed(1):Math.round(mi))+' mi';
+  return mi<=1.5 ? d+' · '+Math.max(1,Math.round(mi*20))+' min walk' : d;
+}
+function buildQuery(lat,lon,meters){
+  var a='(around:'+Math.round(meters)+','+lat.toFixed(5)+','+lon.toFixed(5)+');';
+  var rx=BRANDS.map(function(b){return b[0];}).join('|');
+  return '[out:json][timeout:25];('+
+    'nwr["amenity"="toilets"]'+a+
+    'nwr["toilets"="yes"]'+a+
+    'nwr["toilets:access"]'+a+
+    'nwr["amenity"~"^(library|fuel)$"]'+a+
+    'nwr["shop"="mall"]'+a+
+    'nwr["brand"~"^('+rx+')$",i]'+a+
+    'nwr[!"brand"]["name"~"^('+rx+')$",i][~"^(shop|amenity)$"~"."]'+a+
+    ');out center tags qt;';
+}
+function accessCat(v){
+  if(!v) return null;
+  v=String(v).toLowerCase();
+  if(v==='no'||v==='private') return 'skip';
+  if(v==='customers') return 'customers';
+  if(v.indexOf('key')>=0||v.indexOf('code')>=0) return 'code';
+  return 'public'; // yes, public, permissive, destination
+}
+// Turn one OpenStreetMap element into a place, or null if it is no use.
+function classify(el){
+  var t=el.tags||{}, lat=el.lat!=null?el.lat:(el.center&&el.center.lat), lon=el.lon!=null?el.lon:(el.center&&el.center.lon);
+  if(lat==null||lon==null) return null;
+  if(t.disused==='yes'||t['disused:amenity']||t.abandoned==='yes') return null;
+  var p={id:'osm/'+el.type+'/'+el.id, lat:lat, lon:lon, notes:[], src:'OpenStreetMap', food:false};
+  var brand=brandFor(t.brand)||brandFor(t.name);
+  var isFood=/^(fast_food|cafe|restaurant|food_court|ice_cream)$/.test(t.amenity||'');
+  if(t.amenity==='toilets'){
+    var ac=accessCat(t.access||t['toilets:access']);
+    if(ac==='skip') return null;
+    if(t.locked==='yes') ac='code';
+    p.cat=ac||'public'; p.conf=ac?'Tagged':'Likely';
+    p.name=t.name||(t.operator?t.operator+' restroom':'Public restroom');
+    if(t.fee&&t.fee!=='no') p.notes.push('Fee: '+(t.charge||'yes'));
+  } else {
+    var tc=accessCat(t['toilets:access']);
+    if(tc==='skip'||t.toilets==='no') return null;
+    p.name=t.name||t.brand||'';
+    if(tc){ p.cat=tc; p.conf='Tagged'; }
+    else if(brand){ p.cat=brand.cat; p.conf='Likely'; }
+    else if(t.amenity==='library'){ p.cat='public'; p.conf='Likely'; p.name=p.name||'Library'; p.notes.push('Open during library hours'); }
+    else if(t.shop==='mall'){ p.cat='public'; p.conf='Likely'; p.name=p.name||'Shopping center'; }
+    else if(t.amenity==='fuel'){ p.cat='customers'; p.conf='Likely'; p.name=p.name||'Gas station'; p.notes.push('Gas station. You may need to ask for the key'); }
+    else if(t.toilets==='yes'){ p.cat='customers'; p.conf='Likely'; p.notes.push('Has a restroom, access rule not recorded'); }
+    else return null;
+    if(!p.name) return null;
+    if(brand&&brand.note) p.notes.push(brand.note);
+    p.food=isFood||!!(brand&&brand.food);
+  }
+  if(t.opening_hours) p.notes.push(t.opening_hours==='24/7'?'Open 24 hours':'Hours: '+t.opening_hours);
+  var wc=t['toilets:wheelchair']||t.wheelchair; if(wc==='yes') p.notes.push('Wheelchair accessible');
+  if(t.changing_table==='yes') p.notes.push('Changing table');
+  if(t.level) p.notes.push('Level '+t.level);
+  if(t.description) p.notes.push(String(t.description).slice(0,160));
+  var ad=[t['addr:housenumber'],t['addr:street']].filter(Boolean).join(' '); if(ad) p.addr=ad;
+  return p;
+}
+// Turn one REFUGE Restrooms record into a place.
+function classifyRefuge(r){
+  if(r.latitude==null||r.longitude==null) return null;
+  var text=((r.directions||'')+' '+(r.comment||'')), low=text.toLowerCase(), brand=brandFor(r.name);
+  var p={id:'rf/'+r.id, lat:+r.latitude, lon:+r.longitude, name:r.name||'Restroom', notes:[], src:'REFUGE Restrooms', conf:'Reported', food:!!(brand&&brand.food)};
+  if(/\b(code|keypad|key|ask (for|at|the))\b/.test(low)) p.cat='code';
+  else if(/customer|purchase|buy something|paying/.test(low)) p.cat='customers';
+  else p.cat=brand?brand.cat:'public';
+  var m=low.match(/code\D{0,14}?(\d{3,6}#?)/); if(m) p.reportedCode=m[1];
+  if(r.directions) p.notes.push(String(r.directions).slice(0,180));
+  if(r.comment) p.notes.push(String(r.comment).slice(0,180));
+  if(r.accessible) p.notes.push('Wheelchair accessible');
+  if(r.unisex) p.notes.push('Unisex');
+  if(r.street) p.addr=r.street;
+  return p;
+}
+// Fold crowdsourced records into nearby mapped places instead of listing the same door twice.
+function mergeRefuge(places, extra){
+  extra.forEach(function(x){
+    var hit=null, best=0.03; // about 50 yards
+    places.forEach(function(p){ var d=miles(p.lat,p.lon,x.lat,x.lon); if(d<best){best=d;hit=p;} });
+    if(!hit){ places.push(x); return; }
+    x.notes.forEach(function(n){ if(hit.notes.indexOf(n)<0) hit.notes.push(n); });
+    if(x.reportedCode&&!hit.reportedCode) hit.reportedCode=x.reportedCode;
+    if(x.cat==='code'&&hit.conf!=='Tagged'){ hit.cat='code'; hit.conf='Reported'; }
+    hit.src='OpenStreetMap + REFUGE';
+  });
+  return places;
+}
+// Same shop is often mapped twice (a point and a building outline). Keep one.
+function dedupe(places){
+  var out=[];
+  places.forEach(function(p){
+    var dup=out.some(function(q){ return q.name&&p.name&&q.name.toLowerCase()===p.name.toLowerCase()&&miles(p.lat,p.lon,q.lat,q.lon)<0.04; });
+    if(!dup) out.push(p);
+  });
+  return out;
+}
+// Apply what the person has saved about a place.
+function applyMine(p, mine){
+  var m=mine&&mine[p.id]; if(!m) return p;
+  if(m.cat) p.cat=m.cat;
+  if(m.code){ p.code=m.code; p.cat='code'; }
+  if(m.note) p.myNote=m.note;
+  if(m.status==='good') p.conf='Confirmed';
+  if(m.status==='bad') p.hidden=true;
+  return p;
+}
+//</core>
+
+(function(){
+var KEY='bathroom-break.v1';
+var S={mine:{},custom:[],radius:'1',off:{},foodOnly:false};
+try{ var raw=JSON.parse(localStorage.getItem(KEY)||'null'); if(raw) for(var k in raw) S[k]=raw[k]; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+var $=function(id){return document.getElementById(id);};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var here=null, places=[], openId=null, showHidden=false, map=null, layer=null, meMarker=null, markers={};
+var srcState={osm:'',rf:''};
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function status(t){ $('status').textContent=t; }
+
+$('radius').value=S.radius;
+
+function renderChips(){
+  var h='';
+  Object.keys(CATS).forEach(function(c){
+    h+='<button class="chip" data-cat="'+c+'" aria-pressed="'+(!S.off[c])+'"><span class="dot c-'+c+'"></span>'+CATS[c].label+'</button>';
+  });
+  h+='<button class="chip" data-food="1" aria-pressed="'+(!!S.foodOnly)+'">Places to eat only</button>';
+  $('chips').innerHTML=h;
+}
+$('chips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  if(b.dataset.food) S.foodOnly=!S.foodOnly; else S.off[b.dataset.cat]=!S.off[b.dataset.cat];
+  save(); renderChips(); render();
+});
+
+function initMap(){
+  if(map||!window.L) return;
+  map=L.map('map',{zoomControl:false,attributionControl:true}).setView([34.15,-118.36],12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+}
+
+function visible(){
+  return places.filter(function(p){
+    if(p.hidden&&!showHidden) return false;
+    if(S.off[p.cat]) return false;
+    if(S.foodOnly&&!p.food) return false;
+    return true;
+  });
+}
+
+function render(){
+  var list=visible(), h='';
+  list.forEach(function(p){
+    var badge=p.code?'<span class="badge">'+esc(p.code)+'</span>':(p.reportedCode?'<span class="badge">'+esc(p.reportedCode)+'?</span>':'');
+    h+='<li class="card" data-id="'+esc(p.id)+'"><button class="row"><span class="dot c-'+p.cat+'"></span><div class="grow"><div class="nm">'+esc(p.name)+(p.hidden?' (hidden)':'')+'</div>'+
+       '<div class="sub">'+CATS[p.cat].label+' · '+esc(p.conf)+' · '+fmtDist(p.dist)+'</div></div>'+badge+'</button>';
+    if(p.id===openId) h+=detail(p);
+    h+='</li>';
+  });
+  if(!list.length&&here) h='<li class="empty">'+(places.length?'Nothing matches these filters. Turn a filter back on or widen the distance.':'Nothing found in this range. Try a wider distance.')+'</li>';
+  $('list').innerHTML=h;
+  var nHidden=places.filter(function(p){return p.hidden;}).length;
+  $('toggleHidden').hidden=!nHidden;
+  $('toggleHidden').textContent=(showHidden?'Hide':'Show')+' spots I marked no good ('+nHidden+')';
+  $('sources').innerHTML=[srcState.osm,srcState.rf].filter(Boolean).map(esc).join('<br>');
+  drawMap(list);
+}
+
+function detail(p){
+  var m=S.mine[p.id]||{}, notes=p.notes.slice();
+  if(p.addr) notes.unshift(p.addr);
+  if(p.reportedCode&&!p.code) notes.unshift('Someone reported the code '+p.reportedCode+'. Not verified');
+  notes.push(CATS[p.cat].blurb+'. Source: '+p.src);
+  var opts=Object.keys(CATS).map(function(c){return '<option value="'+c+'"'+(c===p.cat?' selected':'')+'>'+CATS[c].label+'</option>';}).join('');
+  return '<div class="det"><ul>'+notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+
+    '<div class="field"><label>Type</label><select data-f="cat">'+opts+'</select></div>'+
+    '<div class="field"><label>Code</label><input data-f="code" inputmode="text" autocomplete="off" placeholder="Door code, if you know it" value="'+esc(m.code||'')+'"></div>'+
+    '<div class="field"><label>Note</label><input data-f="note" autocomplete="off" placeholder="e.g. clean, upstairs, single stall" value="'+esc(m.note||'')+'"></div>'+
+    '<div class="btns"><a class="primary" href="https://maps.apple.com/?daddr='+p.lat+','+p.lon+'&dirflg=w">Directions</a>'+
+    '<button class="ghost" data-a="good">'+(m.status==='good'?'Confirmed':'It worked')+'</button>'+
+    '<button class="ghost" data-a="bad">'+(m.status==='bad'?'Unhide':'No good, hide it')+'</button>'+
+    (p.custom?'<button class="ghost" data-a="del">Delete my spot</button>':'')+'</div></div>';
+}
+
+function mineFor(id){ return S.mine[id]||(S.mine[id]={}); }
+function recompute(){
+  // re-derive saved overrides without refetching
+  places.forEach(function(p){ p.cat=p.baseCat; p.conf=p.baseConf; p.code=null; p.myNote=null; p.hidden=false; applyMine(p,S.mine); });
+}
+$('list').addEventListener('click',function(e){
+  var card=e.target.closest('.card'); if(!card) return;
+  var id=card.dataset.id, a=e.target.closest('[data-a]');
+  if(a){
+    var m=mineFor(id), act=a.dataset.a;
+    if(act==='good') m.status=m.status==='good'?null:'good';
+    if(act==='bad'){ m.status=m.status==='bad'?null:'bad'; if(m.status==='bad') openId=null; }
+    if(act==='del'){ S.custom=S.custom.filter(function(c){return c.id!==id;}); delete S.mine[id]; places=places.filter(function(p){return p.id!==id;}); openId=null; }
+    save(); recompute(); render(); return;
+  }
+  if(e.target.closest('.row')){ openId=openId===id?null:id; render(); var mk=markers[id]; if(mk&&map&&openId) map.panTo(mk.getLatLng()); }
+});
+$('list').addEventListener('change',function(e){
+  var f=e.target.dataset.f, card=e.target.closest('.card'); if(!f||!card) return;
+  var m=mineFor(card.dataset.id), v=e.target.value.trim();
+  if(f==='cat'){ m.cat=v; if(v!=='code') m.code=''; } else m[f]=v;
+  save(); recompute(); render();
+});
+
+function drawMap(list){
+  initMap(); if(!map) return;
+  layer.clearLayers(); markers={};
+  list.forEach(function(p){
+    var mk=L.circleMarker([p.lat,p.lon],{radius:9,weight:2,color:'#fff',fillColor:css('--'+p.cat),fillOpacity:1}).addTo(layer);
+    mk.on('click',function(){ openId=p.id; render(); var el=document.querySelector('.card[data-id="'+CSS.escape(p.id)+'"]'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); });
+    markers[p.id]=mk;
+  });
+  if(here){
+    if(meMarker) meMarker.remove();
+    meMarker=L.circleMarker([here.lat,here.lon],{radius:7,weight:3,color:'#fff',fillColor:'#2563eb',fillOpacity:1}).addTo(map);
+  }
+}
+function fitMap(){
+  if(!map||!here) return;
+  var r=parseFloat(S.radius)*1609.34;
+  map.fitBounds(L.latLng(here.lat,here.lon).toBounds(r*2),{padding:[10,10]});
+}
+
+var ENDPOINTS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+function timed(url,opt,ms){
+  var c=new AbortController(), t=setTimeout(function(){c.abort();},ms);
+  opt=opt||{}; opt.signal=c.signal;
+  return fetch(url,opt).finally(function(){clearTimeout(t);});
+}
+function getOSM(lat,lon,meters,i){
+  i=i||0;
+  return timed(ENDPOINTS[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(buildQuery(lat,lon,meters))},30000)
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){ return j.elements||[]; })
+    .catch(function(err){ if(i+1<ENDPOINTS.length) return getOSM(lat,lon,meters,i+1); throw err; });
+}
+function getRefuge(lat,lon){
+  return timed('https://www.refugerestrooms.org/api/v1/restrooms/by_location?per_page=60&lat='+lat.toFixed(4)+'&lng='+lon.toFixed(4),{},12000)
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+}
+
+var runId=0;
+function search(){
+  if(!here) return;
+  var my=++runId, r=parseFloat(S.radius), meters=r*1609.34;
+  status('Looking within '+$('radius').selectedOptions[0].textContent+'...');
+  fitMap();
+  Promise.allSettled([getOSM(here.lat,here.lon,meters),getRefuge(here.lat,here.lon)]).then(function(res){
+    if(my!==runId) return;
+    var list=[];
+    if(res[0].status==='fulfilled'){ list=dedupe(res[0].value.map(classify).filter(Boolean)); srcState.osm='OpenStreetMap: '+list.length+' places'; }
+    else srcState.osm='OpenStreetMap did not answer. Tap "Near me" to try again.';
+    if(res[1].status==='fulfilled'){
+      var extra=(res[1].value||[]).map(classifyRefuge).filter(function(p){ return p&&miles(here.lat,here.lon,p.lat,p.lon)<=r; });
+      srcState.rf='REFUGE Restrooms: '+extra.length+' reports'; list=mergeRefuge(list,extra);
+    } else srcState.rf='REFUGE Restrooms did not answer this time.';
+    S.custom.forEach(function(c){ if(miles(here.lat,here.lon,c.lat,c.lon)<=r) list.push({id:c.id,lat:c.lat,lon:c.lon,name:c.name,cat:c.cat,conf:'Confirmed',notes:[],src:'You',food:!!c.food,custom:true}); });
+    list.forEach(function(p){ p.baseCat=p.cat; p.baseConf=p.conf; p.dist=miles(here.lat,here.lon,p.lat,p.lon); applyMine(p,S.mine); });
+    list.sort(function(a,b){return a.dist-b.dist;});
+    places=list; openId=null;
+    var n=visible().length;
+    status(n?n+' spot'+(n===1?'':'s')+' nearby, closest first.':'No spots found here.');
+    render();
+  });
+}
+
+function locate(){
+  if(!navigator.geolocation){ status('This browser cannot share location. Type an address instead.'); return; }
+  status('Finding you...');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    here={lat:pos.coords.latitude,lon:pos.coords.longitude}; $('addr').value=''; search();
+  },function(err){
+    status(err.code===1?'Location is turned off for this page. Allow it in Settings, or type an address.':'Could not get your location. Try again or type an address.');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+}
+$('locate').addEventListener('click',locate);
+$('radius').addEventListener('change',function(){ S.radius=this.value; save(); search(); });
+$('addr').addEventListener('keydown',function(e){
+  if(e.key!=='Enter') return; var q=this.value.trim(); if(!q) return; this.blur();
+  status('Looking up that address...');
+  timed('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q='+encodeURIComponent(q),{},12000)
+    .then(function(r){return r.json();})
+    .then(function(j){ if(!j.length){ status('Could not find that address.'); return; } here={lat:+j[0].lat,lon:+j[0].lon}; search(); })
+    .catch(function(){ status('Address lookup failed. Try again.'); });
+});
+$('toggleHidden').addEventListener('click',function(){ showHidden=!showHidden; render(); });
+
+// Sheets: add a spot, and backup
+function sheet(html){ $('panel').innerHTML=html; $('sheet').hidden=false; }
+$('sheet').addEventListener('click',function(e){ if(e.target===this||e.target.dataset.close) this.hidden=true; });
+$('addSpot').addEventListener('click',function(){
+  if(!here){ status('Tap "Near me" first so I know where to put it.'); window.scrollTo(0,0); return; }
+  var opts=Object.keys(CATS).map(function(c){return '<option value="'+c+'">'+CATS[c].label+'</option>';}).join('');
+  sheet('<h2>Add a spot at your location</h2><div class="field"><label>Name</label><input id="nName" autocomplete="off" placeholder="e.g. Corner deli"></div>'+
+    '<div class="field"><label>Type</label><select id="nCat">'+opts+'</select></div>'+
+    '<div class="field"><label>Code</label><input id="nCode" autocomplete="off" placeholder="Optional"></div>'+
+    '<div class="field"><label>Note</label><input id="nNote" autocomplete="off" placeholder="Optional"></div>'+
+    '<div class="field"><label>Food</label><select id="nFood"><option value="">Not a place to eat</option><option value="1">I can eat here</option></select></div>'+
+    '<div class="btns" style="display:flex;gap:8px;margin-top:14px"><button class="primary" id="nSave">Save spot</button><button class="ghost" data-close="1">Cancel</button></div>');
+  $('nSave').addEventListener('click',function(){
+    var name=$('nName').value.trim(); if(!name){ $('nName').focus(); return; }
+    var id='me/'+Date.now();
+    S.custom.push({id:id,name:name,lat:here.lat,lon:here.lon,cat:$('nCat').value,food:!!$('nFood').value});
+    var code=$('nCode').value.trim(), note=$('nNote').value.trim();
+    if(code||note) S.mine[id]={code:code,note:note};
+    save(); $('sheet').hidden=true; search();
+  });
+});
+$('myData').addEventListener('click',function(){
+  var n=Object.keys(S.mine).filter(function(k){var m=S.mine[k];return m.status||m.code||m.note||m.cat;}).length;
+  sheet('<h2>My saved spots</h2><p class="sub">'+n+' places with your notes, '+S.custom.length+' spots you added. They live only in this browser, so copy a backup now and then.</p>'+
+    '<textarea id="bk" spellcheck="false"></textarea>'+
+    '<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="primary" id="bkCopy">Copy backup</button><button class="ghost" id="bkLoad">Restore from pasted text</button><button class="ghost" data-close="1">Close</button></div><p class="sub" id="bkMsg"></p>');
+  $('bk').value=JSON.stringify({mine:S.mine,custom:S.custom});
+  $('bkCopy').addEventListener('click',function(){
+    var t=$('bk'); t.select();
+    (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){ $('bkMsg').textContent='Copied. Paste it into Notes to keep it safe.'; },function(){ $('bkMsg').textContent='Select the text above and copy it.'; });
+  });
+  $('bkLoad').addEventListener('click',function(){
+    try{ var d=JSON.parse($('bk').value); if(!d||typeof d.mine!=='object'||!Array.isArray(d.custom)) throw 0;
+      S.mine=d.mine; S.custom=d.custom; save(); $('bkMsg').textContent='Restored.'; if(here) search();
+    }catch(e){ $('bkMsg').textContent='That text is not a Bathroom Break backup.'; }
+  });
+});
+
+renderChips(); initMap();
+if(navigator.permissions&&navigator.permissions.query){
+  navigator.permissions.query({name:'geolocation'}).then(function(p){ if(p.state==='granted') locate(); }).catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
