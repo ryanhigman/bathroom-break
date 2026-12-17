@@ -9,7 +9,8 @@ const core = html.match(/\/\/<core>([\s\S]*?)\/\/<\/core>/)[1];
 const { BRANDS, classify } = new Function(core + ';return {BRANDS,classify};')();
 
 // South edge sits at the bottom of LA County (Long Beach, San Pedro). Most of Orange County is left out on purpose.
-const BBOX = { s: 33.70, w: -120.65, n: 35.12, e: -117.40 };
+// East edge sits just past the 605 freeway. Ryan does not work east of it.
+const BBOX = { s: 33.70, w: -120.65, n: 35.12, e: -117.95 };
 const ROWS = 2, COLS = 4;
 const ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
