@@ -402,7 +402,7 @@ async function loadData(){
   if(DATA&&Date.now()-at<24*3600*1000) return;
   var fresh=fetchData().then(function(d){
     DATA=d.json; showDb();
-    try{ if(cache) cache.put('data.json',d.res); localStorage.setItem(KEY+'.dataAt',String(Date.now())); }catch(e){}
+    try{ if(cache) cache.put('data.json',d.res).catch(function(){}); localStorage.setItem(KEY+'.dataAt',String(Date.now())); }catch(e){}
   }).catch(function(){});
   if(!DATA) await fresh; // first launch: wait for the download. Later launches refresh in the background.
 }
